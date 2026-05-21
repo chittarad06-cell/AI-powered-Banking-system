@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run NovaBank Website",
+      "request": "launch",
+      "mainClass": "com.novabank.App",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

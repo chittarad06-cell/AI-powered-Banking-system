@@ -1,0 +1,7 @@
+id,fromAccountId,toAccountId,type,amount,note,category,emergencySaved,carbonScore,ecoPoints,sustainabilityBadge,createdAt,flagged
+"F18740E1","","A1001","DEPOSIT","1000.00","Opening balance","Income","0.00","0","0","Standard","2026-05-22T00:25:58.886370","false"
+"9B747E08","","A1002","DEPOSIT","1000.00","Opening balance","Income","0.00","0","0","Standard","2026-05-22T00:30:50.618991200","false"
+"16C5A024","","A1003","DEPOSIT","1000.00","Opening balance","Income","0.00","0","0","Standard","2026-05-22T00:49:28.841755800","false"
+"688E7B92","","A1004","DEPOSIT","1000.00","Opening balance","Income","0.00","0","0","Standard","2026-05-22T01:00:51.091180300","false"
+"FED4A4CD","","A1005","DEPOSIT","10990.02","Opening balance","Income","0.00","0","0","Standard","2026-05-22T01:01:27.419486700","false"
+"5D32B12E","A1005","A1004","TRANSFER","345.00","rent | Round-up saved: Rs. 55.00","General","0.00","30","5","Green Choice","2026-05-22T01:02:22.336175","false"

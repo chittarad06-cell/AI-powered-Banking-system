@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="brand-mark">NB</div>
+            <p class="eyebrow">Java Banking Website</p>
+            <h1>NovaBank Secure Access</h1>
+            <p class="login-copy">Create a real account in the Java backend, then sign in with account number and PIN to load saved transactions.</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth-mode="login" type="button">Sign In</button>
+                <button class="auth-tab" data-auth-mode="create" type="button">Create Account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>
+                    Account number
+                    <input name="accountId" id="loginAccountId" type="text" placeholder="Enter account number" required>
+                </label>
+                <label>
+                    PIN
+                    <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="1234" required>
+                </label>
+                <button type="submit" class="primary-button">Sign In</button>
+            </form>
+
+            <form id="createAccountForm" class="auth-form hidden">
+                <label>
+                    Full name
+                    <input name="holderName" type="text" placeholder="Your name" required>
+                </label>
+                <label>
+                    Account type
+                    <select name="type">
+                        <option value="Savings">Savings</option>
+                        <option value="Current">Current</option>
+                        <option value="Salary">Salary</option>
+                    </select>
+                </label>
+                <label>
+                    Opening balance
+                    <input name="openingBalance" type="number" min="0" step="0.01" value="1000" required>
+                </label>
+                <label>
+                    Create 4-digit PIN
+                    <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4321" required>
+                </label>
+                <button type="submit" class="primary-button">Create Account</button>
+            </form>
+
+            <p id="authMessage" class="message"></p>
+            <p class="login-note">New accounts are created and loaded from the Java CSV database.</p>
+        </div>
+    </section>
+
+    <section id="appScreen" class="app-shell hidden">
+        <aside class="sidebar">
+            <div class="brand-row">
+                <div class="brand-mark small">NB</div>
+                <div>
+                    <strong>NovaBank</strong>
+                    <span>Digital Banking</span>
+                </div>
+            </div>
+            <nav>
+                <a class="active" href="#dashboard">Dashboard</a>
+                <a href="#transfer">Transfer</a>
+                <a href="#insights">Eco Insights</a>
+                <a href="#history">History</a>
+            </nav>
+            <button id="logoutButton" class="ghost-button">Logout</button>
+        </aside>
+
+        <main class="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Welcome Back</p>
+                    <h1 id="customerName">Customer</h1>
+                </div>
+                <div class="status-pill">
+                    <span></span>
+                    Live CSV database
+                </div>
+            </header>
+
+            <section id="dashboard" class="hero">
+                <div>
+                    <p class="eyebrow">Available Balance</p>
+                    <h2 id="currentBalance">Rs. 0.00</h2>
+                    <p id="accountMeta" class="hero-copy">Account details</p>
+                </div>
+                <div class="insight-panel">
+                    <p>Active Features</p>
+                    <strong>Transfer + Savings + Green Banking</strong>
+                    <span>Every transaction updates balances instantly and is written to the Java CSV database.</span>
+                </div>
+            </section>
+
+            <section class="metric-grid" id="insights">
+                <div class="metric">
+                    <p class="eyebrow">Emergency Fund</p>
+                    <strong id="emergencyTotal">Rs. 0.00</strong>
+                    <span>Auto-saved from unnecessary spending.</span>
+                </div>
+                <div class="metric">
+                    <p class="eyebrow">Round-Up Savings</p>
+                    <strong id="roundUpTotal">Rs. 0.00</strong>
+                    <span>Extra change saved during transfers.</span>
+                </div>
+                <div class="metric">
+                    <p class="eyebrow">Eco Points</p>
+                    <strong id="ecoPointsTotal">0</strong>
+                    <span>Earned from greener spending choices.</span>
+                </div>
+                <div class="metric">
+                    <p class="eyebrow">Carbon Score</p>
+                    <strong id="averageCarbon">0</strong>
+                    <span>Lower is better for sustainability.</span>
+                </div>
+            </section>
+
+            <section class="work-grid">
+                <div class="panel" id="transfer">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Transaction Desk</p>
+                            <h2>Move Money</h2>
+                        </div>
+                    </div>
+
+                    <div class="mode-tabs" role="tablist">
+                        <button class="mode-tab active" data-type="TRANSFER">Transfer</button>
+                        <button class="mode-tab" data-type="DEPOSIT">Deposit</button>
+                        <button class="mode-tab" data-type="WITHDRAW">Withdraw</button>
+                    </div>
+
+                    <form id="transactionForm" class="transaction-form">
+                        <input type="hidden" name="type" id="type" value="TRANSFER">
+                        <input type="hidden" name="fromAccountId" id="fromAccountId">
+
+                        <label id="toGroup">
+                            Send to
+                            <select name="toAccountId" id="toAccountId"></select>
+                        </label>
+
+                        <label>
+                            Amount
+                            <input name="amount" type="number" min="1" step="0.01" placeholder="250.00" required>
+                        </label>
+
+                        <label id="categoryGroup">
+                            Spending category
+                            <select name="category" id="category">
+                                <option value="General">General</option>
+                                <option value="Coffee">Coffee</option>
+                                <option value="Food Delivery">Food Delivery</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Fuel">Fuel</option>
+                                <option value="Public Transport">Public Transport</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Flight">Flight</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Note
+                            <input name="note" type="text" placeholder="Rent, coffee, fuel, salary">
+                        </label>
+
+                        <label class="toggle" id="roundUpGroup">
+                            <input name="roundUp" type="checkbox" checked>
+                            <span>Round-up savings</span>
+                        </label>
+
+                        <label class="toggle" id="emergencySaveGroup">
+                            <input name="emergencySave" type="checkbox" checked>
+                            <span>Emergency auto-saving</span>
+                        </label>
+
+                        <button type="submit" class="primary-button" id="submitButton">Send Money</button>
+                        <p id="message" class="message"></p>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Recipients</p>
+                            <h2>Other Accounts</h2>
+                        </div>
+                    </div>
+                    <div id="recipientList" class="recipient-list"></div>
+                </div>
+            </section>
+
+            <section class="panel" id="history">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Audit Trail</p>
+                        <h2>My Recent Transactions</h2>
+                    </div>
+                    <div id="riskCount" class="risk-count">0 flagged</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Emergency</th>
+                            <th>Carbon</th>
+                            <th>Eco</th>
+                            <th>Note</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="transactions"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

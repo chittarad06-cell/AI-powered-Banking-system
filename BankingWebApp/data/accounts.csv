@@ -1,0 +1,6 @@
+id,holderName,type,pin,balance,roundUpSavings,emergencySavings
+"A1001","cc","Savings","4562","1000.00","0.00","0.00"
+"A1002","cc","Savings","4562","1000.00","0.00","0.00"
+"A1003","cc","Savings","4562","1000.00","0.00","0.00"
+"A1004","cc","Savings","9999","1345.00","0.00","0.00"
+"A1005","dd","Savings","5555","10590.02","55.00","0.00"
